@@ -53,13 +53,13 @@ tidy_code_function <- function() {
   )
   paths <- unique(paths[file.exists(paths)])
   if (!length(paths)) stop("No R scripts found to check")
-  
+
   before <- tools::md5sum(paths)
   styler::style_dir(recursive = FALSE)
   if (dir.exists("R")) styler::style_dir("R")
   if (dir.exists("tests")) styler::style_dir("tests", filetype = "r")
   after <- tools::md5sum(paths)
-  
+
   changed <- unname(before != after)
   names(changed) <- paths
   if (any(changed)) {
