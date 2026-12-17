@@ -71,7 +71,6 @@ dashboard_panel <- function() {
             class = "well",
             style = "min-height: 100%; height: 100%; overflow-y: visible",
             gov_row(
-
               # selectizeInputs (up to 4 columns, if 4 columns set to width 3 each)
               # column 1
               gov_row(
@@ -165,7 +164,7 @@ dashboard_panel <- function() {
                   )
                 )
               ),
-              #uiOutput("post16_2122_caption", style = "color:red"),
+              # uiOutput("post16_2122_caption", style = "color:red"),
               gov_row(
                 column(
                   12,
@@ -261,7 +260,7 @@ dashboard_panel <- function() {
                       )
                     )
                   ),
-                  #uiOutput("post16_caption", style = "color:red"),
+                  # uiOutput("post16_caption", style = "color:red"),
                   gov_row(
                     column(
                       width = 12,
