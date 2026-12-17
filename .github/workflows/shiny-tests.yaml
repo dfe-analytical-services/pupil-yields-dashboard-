@@ -55,7 +55,7 @@ jobs:
       - name: Find PhantomJS path
         id: phantomjs
         run: |
-          echo "::set-output name=path::$(Rscript -e 'cat(shinytest:::phantom_paths()[[1]])')"
+          echo "::set-output name=path::$(Rscript -e 'cat(shinytest2:::phantom_paths()[[1]])')"
       - name: Cache PhantomJS
         uses: actions/cache@v4
         with:
@@ -66,7 +66,7 @@ jobs:
         shell: Rscript {0}
         run: |
           options(install.packages.check.source = "no")
-          if (!shinytest::dependenciesInstalled()) shinytest::installDependencies()
+          if (!shinytest2::dependenciesInstalled()) shinytest2::installDependencies()
       - name: Run tests
         shell: Rscript {0}
         run: |
