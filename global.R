@@ -102,8 +102,8 @@ la_lad_lookup <- read.csv("data/la_lad_hierarchy.csv", stringsAsFactors = F) %>%
     date_of_termination = as.Date(date_of_termination)
   ) %>%
   filter(
-    status == "live" | date_of_termination >= as.Date("2023-03-31"),
-    date_of_introduction <= as.Date("2023-03-31") | is.na(date_of_introduction)
+    status == "live" | date_of_termination >= as.Date("2026-11-30"),
+    date_of_introduction <= as.Date("2026-11-30") | is.na(date_of_introduction)
   )
 
 # Read in the data
@@ -207,6 +207,7 @@ choicespc <- list(
   education_phase = choicesPhasepc,
   time_period = choicesYearspc
 )
+
 
 
 dfe_palette <- c("#12436D", "#28A197", "#801650", "#F46A25", "#3D3D3D", "#A285D1")
