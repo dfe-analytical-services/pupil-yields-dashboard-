@@ -52,12 +52,18 @@ tidy_code_function <- function() {
     list.files("tests", pattern = "\\.[Rr]$", recursive = TRUE, full.names = TRUE)
   )
   paths <- unique(paths[file.exists(paths)])
-  if (!length(paths)) stop("No R scripts found to check")
+  if (!length(paths)) {
+    stop("No R scripts found to check")
+  }
 
   before <- tools::md5sum(paths)
   styler::style_dir(recursive = FALSE)
-  if (dir.exists("R")) styler::style_dir("R")
-  if (dir.exists("tests")) styler::style_dir("tests", filetype = "r")
+  if (dir.exists("R")) {
+    styler::style_dir("R")
+  }
+  if (dir.exists("tests")) {
+    styler::style_dir("tests", filetype = "r")
+  }
   after <- tools::md5sum(paths)
 
   changed <- unname(before != after)
@@ -67,7 +73,7 @@ tidy_code_function <- function() {
   } else {
     message("All checked R files already match the formatter.")
   }
-  changed
+  return(changed)
 }
 
 
@@ -135,7 +141,6 @@ df_pc_download <- data.table::setnames(df_pc_download, old = metadata_PC$program
 
 # Get geographical levels from data
 
-df_py$education_phase <- factor(df_py$education_phase, levels = )
 
 choicesgeographic_level <- c("England", "County/Unitary", "District")
 choicesLAs <- df_py %>%
@@ -182,7 +187,6 @@ choices_default <- list(
 # post completion data
 # Get geographical levels from data
 
-df_pc$education_phase <- factor(df_pc$education_phase, levels = )
 
 choicesgeographic_levelpc <- c("England", "County/Unitary", "District")
 choicesLAs <- df_pc %>%
