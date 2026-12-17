@@ -11,7 +11,7 @@
 # to either add the file to .gitignore or add an entry for the file into
 # datafiles_log.csv.
 
-read_data <- function(file = "data/PYJuly.csv") {
+read_data <- function(file = "data/PY_Dec_26.csv") {
   # This reads in an example file. For the purposes of this demo, we're using the
   # latest test data.
   df <- read.csv(file) # %>%
@@ -87,7 +87,7 @@ read_data <- function(file = "data/PYJuly.csv") {
 }
 
 read_ehcp <- function() {
-  read.csv("data/EHCPJuly.csv", stringsAsFactors = FALSE) %>%
+  read.csv("data/EHCP_Dec_26.csv", stringsAsFactors = FALSE) %>%
     mutate(
       AcademicYear = if_else(
         AcademicYear == "Total", "Total",
@@ -96,7 +96,7 @@ read_ehcp <- function() {
     )
 }
 # reads in post_completion data
-read_pc <- function(file = "data/post_completion.csv") {
+read_pc <- function(file = "data/post_completion_Dec_26.csv") {
   # This reads in an example file. For the purposes of this demo, we're using the
   # latest test data.
   dfpc <- read.csv(file) %>%

@@ -102,8 +102,8 @@ la_lad_lookup <- read.csv("data/la_lad_hierarchy.csv", stringsAsFactors = F) %>%
     date_of_termination = as.Date(date_of_termination)
   ) %>%
   filter(
-    status == "live" | date_of_termination >= as.Date("2023-03-31"),
-    date_of_introduction <= as.Date("2023-03-31") | is.na(date_of_introduction)
+    status == "live" | date_of_termination >= as.Date("2026-10-01"),
+    date_of_introduction <= as.Date("2026-10-01") | is.na(date_of_introduction)
   )
 
 # Read in the data

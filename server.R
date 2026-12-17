@@ -261,7 +261,7 @@ server <- function(input, output, session) {
       choicesnumber_beds <- c("All", "1", "2", "3", "4+")
     }
     if (input$select_year == "2021/22") {
-      choicesPhase <- c("Early Years", "Primary", "Secondary", "Special Schools/AP")
+      choicesPhase <- c("Early Years", "Primary", "Secondary", "Post-16", "Special Schools/AP")
     } else {
       choicesPhase <- c("Early Years", "Primary", "Secondary", "Post-16", "Special Schools/AP")
     }
@@ -303,7 +303,7 @@ server <- function(input, output, session) {
     updateSelectizeInput(
       session,
       "select_year",
-      selected = "2021/22"
+      selected = "2025/26"
     )
     for (i in 1:4) {
       updateSelectizeInput(
@@ -333,11 +333,11 @@ server <- function(input, output, session) {
   )
 
   # Add post16 caption if 2021/22 selected
-  output$post16_2122_caption <- renderUI(
-    p(strong(paste0(
-      ifelse(input$select_year == "2021/22", "Select 2020/21 or earlier for Post-16 Yields.", "")
-    )))
-  )
+  # output$post16_2122_caption <- renderUI(
+  #  p(strong(paste0(
+  #    ifelse(input$select_year == "2021/22", "Select 2020/21 or earlier for Post-16 Yields.", "")
+  #  )))
+  # )
 
 
   # Define server logic required to draw a histogram
@@ -365,11 +365,11 @@ server <- function(input, output, session) {
   )
 
   # Add caption if Post-16 selected
-  output$post16_caption <- renderUI(
-    p(strong(paste0(
-      ifelse(input$timeseries.phase == "Post-16", "Post-16 Pupil Yield data up to 2020/21 only.", "")
-    )))
-  )
+  # output$post16_caption <- renderUI(
+  #  p(strong(paste0(
+  #    ifelse(input$timeseries.phase == "Post-16", "Post-16 Pupil Yield data up to 2020/21 only.", "")
+  #  )))
+  # )
 
   # Render time_period line chart of pupil yield
   output$linePYtime_period <- renderPlotly({
@@ -492,12 +492,12 @@ server <- function(input, output, session) {
     )
   )
 
-  output$send_box_2 <- renderValueBox(
-    valueBox(
-      ehcp_lines() %>% filter(SENprovision_Name == "No SEN support") %>% pull(Percentage) %>% paste("%"),
-      "No SEN support"
-    )
-  )
+  # output$send_box_2 <- renderValueBox(
+  #  valueBox(
+  #    ehcp_lines() %>% filter(SENprovision_Name == "No SEN support") %>% pull(Percentage) %>% paste("%"),
+  #    "No SEN support"
+  #  )
+  # )
 
   output$send_box_3 <- renderValueBox(
     valueBox(
