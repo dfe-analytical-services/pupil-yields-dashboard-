@@ -56,6 +56,9 @@ jobs:
           key: ${{ runner.os }}-renv-${{ hashFiles('**/renv.lock') }}
           restore-keys: |
             ${{ runner.os }}-renv-
+
+      - name: Install gettext
+  run: brew install gettext
         
       - name: Restore renv snapshot
         shell: Rscript {0}
