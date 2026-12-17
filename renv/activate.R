@@ -2,8 +2,8 @@
 local({
 
   # the requested version of renv
-  version <- "1.0.0"
-  attr(version, "md5") <- "c321cd99d56443dbffd1c9e673c0c1a2"
+  version <- "1.3.1"
+  attr(version, "md5") <- "b232232de22bf12acfdefaba8931b0cd"
   attr(version, "sha") <- NULL
 
   # the project directory
