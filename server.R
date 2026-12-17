@@ -396,8 +396,6 @@ server <- function(input, output, session) {
   })
 
 
-
-
   reactiveBenchmark <- reactive({
     df_py %>%
       filter(
@@ -464,7 +462,6 @@ server <- function(input, output, session) {
   )
 
   output$technicaltable <- renderTable(technical_table)
-
 
 
   # Post completion tab scripts ---------------------------------------------
