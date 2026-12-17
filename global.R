@@ -45,18 +45,29 @@ cs_num <- function(value) {
 # Code to tidy up the scripts.
 
 tidy_code_function <- function() {
-  message("----------------------------------------")
-  message("App scripts")
-  message("----------------------------------------")
-  app_scripts <- eval(styler::style_dir(recursive = FALSE)$changed)
-  message("R scripts")
-  message("----------------------------------------")
-  r_scripts <- eval(styler::style_dir("R/")$changed)
-  message("Test scripts")
-  message("----------------------------------------")
-  test_scripts <- eval(styler::style_dir("tests/", filetype = "r")$changed)
-  script_changes <- c(app_scripts, r_scripts, test_scripts)
-  return(script_changes)
+  # Compare file contents rather than relying on styler's status metadata.
+  paths <- c(
+    list.files(".", pattern = "\\.[Rr]$", full.names = TRUE),
+    list.files("R", pattern = "\\.[Rr]$", recursive = TRUE, full.names = TRUE),
+    list.files("tests", pattern = "\\.[Rr]$", recursive = TRUE, full.names = TRUE)
+  )
+  paths <- unique(paths[file.exists(paths)])
+  if (!length(paths)) stop("No R scripts found to check")
+  
+  before <- tools::md5sum(paths)
+  styler::style_dir(recursive = FALSE)
+  if (dir.exists("R")) styler::style_dir("R")
+  if (dir.exists("tests")) styler::style_dir("tests", filetype = "r")
+  after <- tools::md5sum(paths)
+  
+  changed <- unname(before != after)
+  names(changed) <- paths
+  if (any(changed)) {
+    message("Files requiring formatting: ", paste(paths[changed], collapse = ", "))
+  } else {
+    message("All checked R files already match the formatter.")
+  }
+  changed
 }
 
 
