@@ -47,9 +47,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-renv-
 
-      - name: Install gettext
-  run: brew install gettext
-
       - name: Restore renv snapshot
         shell: Rscript {0}
         run: |
