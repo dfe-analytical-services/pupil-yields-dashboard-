@@ -4,7 +4,7 @@
 # Moving these out of the server file and into here improves performance
 # The global file is run only once when the app launches and stays consistent across users
 # whereas the server and UI files are constantly interacting and responsive to user input.
-# 
+#
 # ---------------------------------------------------------
 
 
@@ -207,7 +207,6 @@ choicespc <- list(
   education_phase = choicesPhasepc,
   time_period = choicesYearspc
 )
-
 
 
 dfe_palette <- c("#12436D", "#28A197", "#801650", "#F46A25", "#3D3D3D", "#A285D1")
