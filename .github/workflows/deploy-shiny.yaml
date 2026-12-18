@@ -3,6 +3,11 @@ on:
     branches:
       - main
       - development
+      - eesp/*
+  pull_request:
+    branches:
+      - main
+      - development
 
 name: deploy-shiny
 
