@@ -11,8 +11,6 @@ source("renv/activate.R")
 
 cat("Sourcing .Rprofile.", fill = TRUE)
 
-renv::activate()
-
 # Tidy code function
 tidy_code <- function() {
   source("global.r")
